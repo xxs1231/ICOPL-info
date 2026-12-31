@@ -17,19 +17,21 @@ Selected box coordinates + existing image class → fixed pseudo-labels
 GT labels + fixed pseudo-labels → train student detector
 ```
 
-## Request code and materials
+## Download ICOPL v1.2.1
 
-**Contact: [17628669796@163.com](mailto:17628669796@163.com?subject=ICOPL%20code%20request)**
+[Download the encrypted 7z archive](https://github.com/xxs1231/ICOPL-info/raw/refs/heads/main/downloads/v1.2.1/ICOPL-v1.2.1.7z) · [SHA-256](downloads/v1.2.1/SHA256.txt) · [中文说明](README_zh.md)
 
-Please use the subject **ICOPL code request** and briefly describe your intended use and the materials you need, such as implementation code, configurations or saved experimental results. The author handles requests by email and provides the applicable versioned package and access terms.
+The archive is publicly downloadable. To request the extraction password, email [17628669796@163.com](mailto:17628669796@163.com?subject=ICOPL%20v1.2.1%20access) with the subject **ICOPL v1.2.1 access** and a short description of your research use. Please keep the password out of public issues.
 
-This public repository contains project information only. The implementation is maintained separately in a private repository; there is no public code download on this page.
+1. Download both files into the same directory. Verify the checksum with `sha256sum -c SHA256.txt` on Linux or compare `Get-FileHash .\ICOPL-v1.2.1.7z -Algorithm SHA256` with SHA256.txt on Windows.
+2. Extract the archive using a 7z-compatible tool. Open **START.md** inside **ICOPL-v1.2.1**.
+3. Run `python -B icopl.py verify` with Python 3.10 or later. The offline check needs no GPU, images or model weights.
 
-## Reproduction materials
+## Contents and verification
 
-The prepared package contains pipeline code, pinned environment information, configurations, frozen-input metadata and labels, analysis scripts, saved results and verification records. Original dataset photographs and model checkpoint files are not bundled; users must obtain the required external assets under their providers' terms. Third-party materials retain their applicable terms.
+The package contains training and inference code, configurations, frozen image identifiers, derived labels, analysis scripts, saved results and bilingual instructions. Obtain the original images, model weights and external dependencies separately under the providers' terms. Access is controlled. See NOTICE.md inside the archive for use and redistribution conditions.
 
-The implementation has passed bounded real-data GPU checks, including teacher inference, paired pseudo-label generation and student updates consuming the generated labels. These checks are distinct from rerunning the full-length manuscript experiments through the portable package.
+The validation records cover 33 short GPU checks with four successful parameter updates each, 64 images processed by trained teachers on GPU, and an independent CPU comparison on 1,129 Pest24 images. These checks do not establish a complete rerun of the study. The archive documents the observed differences and comparison tolerances.
 
 ## Publication
 
